@@ -83,6 +83,7 @@ processResources {
 	filesMatching("fabric.mod.json") {
 		expand ("version": inputs.properties.version,
 		"modmenu_version":inputs.properties.modmenu_versions,
+		"fabric_api_version_range": project.fabric_api_version_range,
 		)
 	}
 }
