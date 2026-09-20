@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fire-arrow:explosive_arrow"
+        "recipes": "fire-arrow:explosive_arrow"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

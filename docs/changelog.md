@@ -1,11 +1,11 @@
-# Firearrow 0.13.1
+# Firearrow 0.14.0
 
-## Fix update
+## Compatibility Update
 
-- Fix the issue where fabric API cannot be adapted to versions higher than 0.153.0 26.2
+- Updated compatibility for Minecraft 26.3
 
 ---
 
-## 修复更新
+## 兼容更新
 
-- 修复无法适配比0.153.0+26.2更高版本的 fabric API的问题
+- 更新适配《我的世界》26.3版本

@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fire-arrow:fireball_arrow"
+        "recipes": "fire-arrow:fireball_arrow"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

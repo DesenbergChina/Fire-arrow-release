@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "fire-arrow:small_fireball_arrow"
+        "recipes": "fire-arrow:small_fireball_arrow"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

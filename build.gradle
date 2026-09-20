@@ -63,7 +63,7 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	runtimeOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+	//runtimeOnly "maven.modrinth:modmenu:${project.modmenu_version}"
 	// RuntimeOnly "maven.modrinth:placeholder-api:${project.placeholder_api_version}"
 	// //modRuntimeOnly "maven.modrinth:cloth-config:${project.cloth_config_version}"
 	//runtimeOnly "maven.modrinth:wthit:${project.wthit_version}"
@@ -156,8 +156,8 @@ publishMods {
 		// minecraftVersions.add("26.1.1")       
         // You can specify a range of Minecraft versions like so:
 		minecraftVersionRange {
-            start = "26.2"
-            end = "26.2" // Set to "latest" to use the latest minecraft version
+            start = "26.3"
+            end = "26.3" // Set to "latest" to use the latest minecraft version
             // Optionally include snapshot versions, defaults to false
             includeSnapshots = false
         }
@@ -205,7 +205,7 @@ publishMods {
         accessToken = providers.gradleProperty("curseforgeToken")
         projectId = "1449030"
 		//releaseType = ALPHA
-		minecraftVersions.add("26.2")
+		minecraftVersions.add("26.3")
 		// Add dependencies to your project
 		requires("fabric-api")
 		optional("modmenu")

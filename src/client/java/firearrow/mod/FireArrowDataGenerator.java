@@ -14,12 +14,16 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -44,9 +48,11 @@ public class FireArrowDataGenerator implements DataGeneratorEntrypoint {
         }
 
         @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries,
-                RecipeOutput output) {
-            return new RecipeProvider(registries, output) {
+        protected RecipeProvider createRecipeProvider(Provider registries,
+                BootstrapContext<Recipe<?>> recipes,
+                BootstrapContext<Advancement> advancements) {
+
+            return new RecipeProvider(recipes, advancements) {
                 @Override
                 public void buildRecipes() {
                     // Explosive Arrow: Gunpowder + Arrow
@@ -95,9 +101,9 @@ public class FireArrowDataGenerator implements DataGeneratorEntrypoint {
                             .unlockedBy("has_bed", has(ItemTags.BEDS))
                             .unlockedBy(getHasName(Items.ARROW), has(Items.ARROW))
                             .save(output);
+
                 }
             };
-
         }
 
         @Override
@@ -117,10 +123,10 @@ public class FireArrowDataGenerator implements DataGeneratorEntrypoint {
         protected void addTags(HolderLookup.Provider provider) {
             // 核心代码：将你的自定义箭添加到 minecraft:arrows 标签
             builder(ItemTags.ARROWS)
-                .add(FireArrow.EXPLOSIVE_ARROW_KEY)
-                .add(FireArrow.SMALL_FIREBALL_ARROW_KEY)
-                .add(FireArrow.FIREBALL_ARROW_KEY)
-                .add(FireArrow.BED_ARROW_KEY);
+                    .add(FireArrow.EXPLOSIVE_ARROW_KEY)
+                    .add(FireArrow.SMALL_FIREBALL_ARROW_KEY)
+                    .add(FireArrow.FIREBALL_ARROW_KEY)
+                    .add(FireArrow.BED_ARROW_KEY);
         }
 
         @Override
