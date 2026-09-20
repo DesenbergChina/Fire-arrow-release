@@ -45,3 +45,6 @@ docs/md/
 
 # 资源项目
 *.paint
+
+# 临时缓存
+.cache/
